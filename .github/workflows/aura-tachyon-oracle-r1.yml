@@ -4,6 +4,7 @@ on:
     branches: [research/aura-tachyon-oracle-r1-20261130]
     paths:
       - 'tools/aura_tachyon_oracle_diagnostic.py'
+      - 'tools/aura_tachyon_alternatives.py'
       - 'contracts/AURA_TACHYON_ORACLE_DIAGNOSTIC_V1.json'
       - '.github/workflows/aura-tachyon-oracle-r1.yml'
 permissions:
@@ -52,8 +53,23 @@ jobs:
           print("AURA_R1_RESULT="+json.dumps(result["historical"],sort_keys=True))
           print("AURA_R1_BRIDGE_PASS__NO_AUTHORITY")
           PY
+      - name: Native AURA alternative discrimination and firewall
+        run: |
+          python tools/aura_tachyon_alternatives.py tachyon/research/tachyon/r6i_aifc_result_20261130.json > out/aura-alternatives.json
+          python - <<'PY'
+          import json,math
+          a=json.load(open("out/aura-alternatives.json"))
+          assert all(a[k] is False for k in ("live_route_authority","training_authorized","admission_authority","production_write"))
+          for v in a["historical"].values():
+              assert math.isclose(sum(x["weight"] for x in v["historical_route_distribution"]),1)
+              assert v["question"]["status"]=="QUESTION_READY" and v["question"]["information_gain_bits"]>0
+              assert v["observed_answer"] is None
+              for h in v["hypothetical_updates"].values():
+                  assert math.isclose(sum(x["weight"] for x in h),1)
+          print("AURA_ALTERNATIVES_PASS="+json.dumps({k:v["question"] for k,v in a["historical"].items()},sort_keys=True))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: aura-tachyon-oracle-r1
-          path: out/aura-oracle.json
+          path: out/*.json
           if-no-files-found: error
