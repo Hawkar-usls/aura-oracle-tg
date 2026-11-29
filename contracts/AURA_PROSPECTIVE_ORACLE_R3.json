@@ -1,0 +1,9 @@
+{
+  "id": "AURA_R3_PROSPECTIVE_ORACLE",
+  "status": "SHARED_EXAM_IN_PROGRESS__NO_AUTHORITY",
+  "module_commit": "78ee9a48b6bb350edf3c51f7bd0afae3986d4adb",
+  "module_blob": "75c3e81daa4e289ed3d875b732a0d1c407d57ce6",
+  "shared_protocol": "https://github.com/Hawkar-usls/Demi_Head/blob/a71009bad0734b12d843ccfca3850e922574a486/research/tachyon/r6j_aura_distillation_protocol_20261130.json",
+  "shared_exam": "https://github.com/Hawkar-usls/Demi_Head/actions/runs/46324485343",
+  "scope": "Structured synthetic signals only. Route excess-loss regression trained on separate development families, validation-only selection, calibration separate. No historical R6I test gold or route distribution input. No authority over AIFC admission or production."
+}
