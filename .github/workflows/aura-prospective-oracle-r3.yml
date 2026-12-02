@@ -1,0 +1,25 @@
+name: AURA R3 prospective oracle controls
+on:
+  push:
+    branches: [research/aura-tachyon-oracle-r1-20261130]
+    paths:
+      - 'tools/aura_prospective_oracle_r3.py'
+      - 'tests/test_aura_prospective_oracle_r3.py'
+      - '.github/workflows/aura-prospective-oracle-r3.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -p test_aura_prospective_oracle_r3.py -v
+        env:
+          OPENBLAS_NUM_THREADS: '1'
