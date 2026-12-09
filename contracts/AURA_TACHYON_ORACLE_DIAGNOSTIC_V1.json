@@ -1,0 +1,32 @@
+{
+  "schema": "janus.aura.tachyon.oracle_bridge.v1",
+  "status": "RESEARCH_ONLY",
+  "inherits": "AURA_ORACLE_SEMANTIC_PREDICTIVE_SPIRAL_V3",
+  "parent_aura_commit": "16e06d2fdae66fb8b926268dbb9cb5d7f1995ebc",
+  "sources": {
+    "repo": "Hawkar-usls/Demi_Head",
+    "receipt_path": "research/tachyon/r6i_aifc_result_20261130.json",
+    "git_blob": "f4bdb006ba6dee2aaf342fd28ce2c0f5832f5aeb",
+    "run": 46319701950
+  },
+  "lanes": {
+    "retrospective": "R6I finite route oracle using resolved outcomes after freeze, aggregate regret only; never live route authority",
+    "aura": "native semantic spiral on source-linked aggregate diagnostic, no forecast resolution, no production ledger writes",
+    "prospective": "future route student trained only on separately frozen development families; independent fresh holdout; not implemented in this bridge",
+    "snap": "admission authority remains AIFC; no prediction access to future target or oracle test gold"
+  },
+  "firewalls": [
+    "AURA_OUTPUT != EVIDENCE",
+    "RETROSPECTIVE_ORACLE != PROSPECTIVE_PREDICTOR",
+    "NO_TEST_LABELS_IN_RUNTIME",
+    "NO_AUTOMATIC_TRAINING_OR_PROMOTION",
+    "NO_SNAP_ADMISSION_OVERRIDE"
+  ],
+  "exam": [
+    "exact source hash",
+    "reject tamper and nonfinite metric",
+    "decomposition identity and source-backed controls",
+    "native AURA spiral integration",
+    "no authority or writes to production ledger"
+  ]
+}

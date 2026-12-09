@@ -1,0 +1,75 @@
+name: AURA Tachyon retrospective oracle bridge
+on:
+  push:
+    branches: [research/aura-tachyon-oracle-r1-20261130]
+    paths:
+      - 'tools/aura_tachyon_oracle_diagnostic.py'
+      - 'tools/aura_tachyon_alternatives.py'
+      - 'contracts/AURA_TACHYON_ORACLE_DIAGNOSTIC_V1.json'
+      - '.github/workflows/aura-tachyon-oracle-r1.yml'
+permissions:
+  contents: read
+jobs:
+  exam:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Demi_Head
+          ref: ba5ac8259c11789a1ebc8f42e6e8bc7483f8948f
+          path: tachyon
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-aura-intelligence.txt
+      - name: Native AURA regression
+        run: python -m unittest discover -s tests -p test_aura_semantic_predictive_spiral_v2.py -v
+      - name: Real R6I source and adversarial test
+        run: |
+          mkdir -p out
+          python tools/aura_tachyon_oracle_diagnostic.py tachyon/research/tachyon/r6i_aifc_result_20261130.json > out/aura-oracle.json
+          PYTHONPATH=tools python - <<'PY'
+          import json
+          from pathlib import Path
+          from aura_tachyon_oracle_diagnostic import build, number
+          raw=Path("tachyon/research/tachyon/r6i_aifc_result_20261130.json").read_bytes()
+          result=build(raw)
+          assert result==json.loads(Path("out/aura-oracle.json").read_text())
+          assert all(result[k] is False for k in ("runtime_prediction_authority","training_authorized","forecast_resolution_authority","aifc_admission_authority","production_write"))
+          for bad in (raw+b" ",raw.replace(b"NOT_ADMITTED",b"ADMITTED")):
+              try: build(bad)
+              except ValueError: pass
+              else: raise AssertionError("tampered receipt accepted")
+          for bad in (float("nan"),float("inf"),-1,True):
+              try: number(bad)
+              except ValueError: pass
+              else: raise AssertionError("bad metric accepted")
+          assert result["spiral"]["axes"]["D5_SPIRAL_ABSTRACTION"]["final_origin_prime_authority"] is False
+          print("AURA_R1_RESULT="+json.dumps(result["historical"],sort_keys=True))
+          print("AURA_R1_BRIDGE_PASS__NO_AUTHORITY")
+          PY
+      - name: Native AURA alternative discrimination and firewall
+        run: |
+          python tools/aura_tachyon_alternatives.py tachyon/research/tachyon/r6i_aifc_result_20261130.json > out/aura-alternatives.json
+          python - <<'PY'
+          import json,math
+          a=json.load(open("out/aura-alternatives.json"))
+          assert all(a[k] is False for k in ("live_route_authority","training_authorized","admission_authority","production_write"))
+          for v in a["historical"].values():
+              assert math.isclose(sum(x["weight"] for x in v["historical_route_distribution"]),1)
+              assert v["question"]["status"]=="QUESTION_READY" and v["question"]["information_gain_bits"]>0
+              assert v["observed_answer"] is None
+              for h in v["hypothetical_updates"].values():
+                  assert math.isclose(sum(x["weight"] for x in h),1)
+          print("AURA_ALTERNATIVES_PASS="+json.dumps({k:v["question"] for k,v in a["historical"].items()},sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aura-tachyon-oracle-r1
+          path: out/*.json
+          if-no-files-found: error
