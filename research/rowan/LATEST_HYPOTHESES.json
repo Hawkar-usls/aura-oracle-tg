@@ -41,7 +41,7 @@
   "hypothesis_priority_is_probabilistic_forecast": false,
   "information_gain": "NOT_ESTIMATED_NO_CALIBRATED_HYPOTHESIS_PRIORS",
   "next_discriminating_question_id": "EXTERNAL_HOLDOUT",
-  "packet_digest_sha256": "c93d8aa043bbe7aa42a28dcf50acfc1c1e3cc6a8103f05c8f5ec2d217996b198",
+  "packet_digest_sha256": "a3cee1d46d91b50a5c7c819a12ed46e4795c432aaaf241ae04d275fd1f08ba0b",
   "question": "Does structural confidence correspond to independent experimental mutation effects?",
   "schema_id": "janus.aura.rowan_hypothesis_packet.v1",
   "search_proposals": [
@@ -76,9 +76,9 @@
     "completed_mutants": 8,
     "path": "data/rowan/CANONICAL_STATE.json",
     "repository": "Hawkar-usls/janus-meta-registry",
-    "state_sha256": "edba8635e49693ae35045d1ecdda5c4b2832eee060a85107ac58d3a7efaebfd4",
+    "state_sha256": "d67d052edd5880ac4d8771d2c396aaff47d344f40d6b1cc432aa513114968b36",
     "upstream_artifact_sha256": "36fcad17ce38f0781ca7adc0ae750dd99bc0c1fcd7be79ece56cafe52cc649e7",
-    "upstream_run": 50734960558
+    "upstream_run": 50862463819
   },
   "source_has_unseen_outcome": false
 }
