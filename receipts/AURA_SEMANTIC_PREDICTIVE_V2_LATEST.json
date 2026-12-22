@@ -1,9 +1,63 @@
 {
   "schema": "janus.aura.full_meta_registry.gate_receipt.v2",
-  "status": "REJECT_GATE_DID_NOT_EMIT_RECEIPT",
+  "status": "PASS_FULL_META_REGISTRY_REFERENCE_RUNTIME_WITH_QUARANTINE",
   "github_actor": "Hawkar-usls",
-  "github_run_id": "50916231366",
-  "source_commit": "58e60ff4d31483873d220376ed6d43b18bb6db10",
+  "github_run_id": "50967221434",
+  "source_commit": "85fb43393607309f0f9db74f25c50b11f55b873c",
+  "registry_root": "/home/runner/work/aura-oracle-tg/aura-oracle-tg/registry/data",
   "registry_write_performed": false,
-  "world_truth": false
+  "index_is_source_of_truth": false,
+  "world_truth": false,
+  "errors": [],
+  "checks": {
+    "files_seen_positive": true,
+    "valid_registry_records_positive": true,
+    "malformed_json_isolated": true,
+    "semantic_hits_positive": true,
+    "spiral_candidate_advanced": true,
+    "origin_prime_candidate_exists": true,
+    "origin_prime_candidate_generation_2": true,
+    "origin_state_changed": true,
+    "candidate_not_final_promotion": true,
+    "final_origin_prime_authority_false": true,
+    "source_immutable": true,
+    "hrain_projection": true,
+    "inaihr_projection": true
+  },
+  "registry_files_seen": 6778,
+  "registry_files_indexed_this_run": 6776,
+  "registry_files_quarantined": 2,
+  "registry_indexed_files_total": 6776,
+  "registry_records_indexed": 94410,
+  "vocabulary_size": 292220,
+  "semantic_search_hits": 8,
+  "predictive_token_suggestions": 8,
+  "predictive_phrase_suggestions": 5,
+  "information_gain_status": "QUESTION_READY",
+  "recovered_at_origin_count": 2,
+  "spiral_generation_in": 1,
+  "spiral_generation_out": 2,
+  "origin_state_changed": true,
+  "source_mutated": false,
+  "aura_predictive_label_authority": false,
+  "quarantine": [
+    {
+      "source_path": "/home/runner/work/aura-oracle-tg/aura-oracle-tg/registry/data/raw/JANUS-TRUMP-APMA-CARDINALITY-HALL-MATCHING-QUOTIENT-RAW-2026-09-14.json",
+      "status": "QUARANTINED_INVALID_JSON",
+      "error_type": "UnicodeDecodeError",
+      "error": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+      "sha256": "688e0269869a508baa5730bfa4d49fe23a0ec21c7836270253e0cfd4550ab4ce",
+      "registry_write_performed": false
+    },
+    {
+      "source_path": "/home/runner/work/aura-oracle-tg/aura-oracle-tg/registry/data/raw/JANUS-TRUMP-APMA-INCIDENCE-2CORE-FIXED-C-FAMILY-SCALING-RAW-2026-09-14.json",
+      "status": "QUARANTINED_INVALID_JSON",
+      "error_type": "UnicodeDecodeError",
+      "error": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+      "sha256": "e593e77968600f61f4db246397855acb9c44cec83b4b817bc25f96775e0c5bdb",
+      "registry_write_performed": false
+    }
+  ],
+  "elapsed_seconds": 1683.993659,
+  "claim_ceiling": "REFERENCE_RUNTIME_PASS_NOT_SCIENTIFIC_TRUTH_NOT_FINAL_ORIGIN_PRIME_PROMOTION"
 }
