@@ -2,8 +2,8 @@
   "schema": "janus.aura.full_meta_registry.gate_receipt.v2",
   "status": "PASS_FULL_META_REGISTRY_REFERENCE_RUNTIME_WITH_QUARANTINE",
   "github_actor": "Hawkar-usls",
-  "github_run_id": "51482307692",
-  "source_commit": "f7c50598004058bda9badf8b2ab794f021cf2b0d",
+  "github_run_id": "51549013447",
+  "source_commit": "fd7718c2a491c1966c63996e7b528504a20fe9be",
   "registry_root": "/home/runner/work/aura-oracle-tg/aura-oracle-tg/registry/data",
   "registry_write_performed": false,
   "index_is_source_of_truth": false,
@@ -24,12 +24,12 @@
     "hrain_projection": true,
     "inaihr_projection": true
   },
-  "registry_files_seen": 6822,
-  "registry_files_indexed_this_run": 6820,
+  "registry_files_seen": 6827,
+  "registry_files_indexed_this_run": 6825,
   "registry_files_quarantined": 2,
-  "registry_indexed_files_total": 6820,
-  "registry_records_indexed": 94937,
-  "vocabulary_size": 293644,
+  "registry_indexed_files_total": 6825,
+  "registry_records_indexed": 95003,
+  "vocabulary_size": 293853,
   "semantic_search_hits": 8,
   "predictive_token_suggestions": 8,
   "predictive_phrase_suggestions": 5,
@@ -58,6 +58,6 @@
       "registry_write_performed": false
     }
   ],
-  "elapsed_seconds": 1508.93372,
+  "elapsed_seconds": 781.159977,
   "claim_ceiling": "REFERENCE_RUNTIME_PASS_NOT_SCIENTIFIC_TRUTH_NOT_FINAL_ORIGIN_PRIME_PROMOTION"
 }
