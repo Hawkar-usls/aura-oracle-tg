@@ -1,10 +1,10 @@
 {
-  "acknowledged_at": "2026-12-19T08:41:24.611051Z",
-  "batch_id": "bf4952402122722118c3",
-  "last_sequence": 27,
+  "acknowledged_at": "2026-12-24T10:58:20.139880Z",
+  "batch_id": "96040784a028139ec7ba",
+  "last_sequence": 28,
   "schema": "janus.beetle.inbox_ack.v1",
   "scientific_authority_delta": 0,
-  "sha256": "fad6a5d4ab53fb069161161fbc25ad02824002ff06a03fc9ae1b8d5f76d36574",
+  "sha256": "6603d42cac4ec4e2192d603b1951db3db86598e9ba161a578c8135e1459f1d0e",
   "status": "INBOX_DURABLE_UNVERIFIED__NOT_RUNTIME_CONSUMPTION",
   "target_repository": "Hawkar-usls/aura-oracle-tg"
 }
