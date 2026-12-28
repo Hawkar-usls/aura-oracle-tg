@@ -2,8 +2,8 @@
   "schema": "janus.aura.full_meta_registry.gate_receipt.v3",
   "status": "REJECT_GATE_DID_NOT_EMIT_RECEIPT",
   "github_actor": "Hawkar-usls",
-  "github_run_id": "52293850536",
-  "source_commit": "e78aae1cf98f29e27caa71d2b5b339466f068926",
+  "github_run_id": "52403515997",
+  "source_commit": "b55adbf0fa6475927aa8ad5c2785df9c2b94b8bd",
   "registry_write_performed": false,
   "world_truth": false
 }
