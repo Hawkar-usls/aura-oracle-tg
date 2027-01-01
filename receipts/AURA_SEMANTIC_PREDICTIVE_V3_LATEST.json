@@ -2,8 +2,8 @@
   "schema": "janus.aura.full_meta_registry.gate_receipt.v3",
   "status": "PASS_FULL_META_REGISTRY_V3_WITH_QUARANTINE",
   "github_actor": "Hawkar-usls",
-  "github_run_id": "53080396247",
-  "source_commit": "6878045ac6bd759a4c520a8f10f915b5aaade0ec",
+  "github_run_id": "53134013584",
+  "source_commit": "6b48ae5da45da0329d222482ef8dc201316b405d",
   "registry_root": "/home/runner/work/aura-oracle-tg/aura-oracle-tg/registry/data",
   "registry_write_performed": false,
   "index_is_source_of_truth": false,
@@ -23,9 +23,9 @@
     "semantic_hit_alone_cannot_promote": true,
     "circle_forbidden": true
   },
-  "registry_files_seen": 7119,
+  "registry_files_seen": 7128,
   "registry_files_quarantined": 2,
-  "registry_records_total": 99076,
+  "registry_records_total": 99194,
   "semantic_hits": 8,
   "semantic_neighbors": 12,
   "question_feature": "closure",
@@ -55,5 +55,5 @@
     }
   ],
   "claim_ceiling": "REFERENCE_RUNTIME_PASS_NOT_WORLD_TRUTH",
-  "elapsed_seconds": 1488.449842
+  "elapsed_seconds": 1564.613584
 }
